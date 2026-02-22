@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To‑Do · SkillCraft</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #e1d9cf;
+            background-image: 
+                linear-gradient(rgba(200, 180, 150, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(200, 180, 150, 0.2) 1px, transparent 1px);
+            background-size: 40px 40px;
+            font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .classic-journal {
+            max-width: 950px;
+            width: 100%;
+            background: #fcf7ef;
+            border-radius: 2px;
+            box-shadow: 
+                0 10px 25px rgba(90, 60, 30, 0.25),
+                0 0 0 1px #d9c7b0,
+                0 0 0 2px #b7a287,
+                inset 0 0 30px rgba(160, 120, 70, 0.1);
+            padding: 2.5rem 2.2rem 2.8rem;
+            border: 1px solid #ede3d3;
+            position: relative;
+        }
+
+        .classic-journal::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            right: 15px;
+            bottom: 8px;
+            border: 1px dashed #cbb99b;
+            border-radius: 1px;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+
+        .title-block {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            border-bottom: 2px solid #b5937a;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Cormorant', 'Times', serif;
+            letter-spacing: 0.02em;
+        }
+
+        .title-block h1 {
+            font-size: 3rem;
+            font-weight: 500;
+            color: #3b2c1e;
+            text-shadow: 1px 1px 0 #e5cfb8;
+            font-variant: small-caps;
+            word-spacing: 0.2rem;
+        }
+
+        .skillcraft-lockup {
+            font-size: 1.2rem;
+            background: #b5937a;
+            color: #fef3e4;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            font-style: italic;
+            border: 1px solid #6f4f38;
+            box-shadow: inset 0 1px 4px #ebdbc6;
+            letter-spacing: 0.5px;
+        }
+
+        .motto {
+            font-size: 1.2rem;
+            color: #674f3c;
+            margin-bottom: 2.3rem;
+            font-style: italic;
+            padding-left: 0.5rem;
+            border-left: 5px solid #c9ad8e;
+            background: linear-gradient(to right, #f8efe2, transparent);
+            padding: 0.6rem 1.2rem;
+            font-family: 'Cormorant', serif;
+        }
+
+        .add-task-well {
+            background: #eee3d3;
+            border: 1px solid #cbb295;
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 2.5rem;
+            box-shadow: inset 0 2px 8px #d6c1ab, 0 6px 12px -8px #7a624b;
+            border-radius: 4px;
+        }
+
+        .add-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .field-group {
+            flex: 2 1 240px;
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 1px solid #b28d6f;
+            border-radius: 40px;
+            padding: 0.1rem 0.1rem 0.1rem 1.5rem;
+            box-shadow: inset 0 1px 5px #e2cfbb;
+        }
+
+        .field-group label {
+            font-size: 1.4rem;
+            color: #936e51;
+            margin-right: 0.5rem;
+        }
+
+        .field-group input {
+            border: none;
+            background: transparent;
+            padding: 0.9rem 0.5rem 0.9rem 0;
+            font-size: 1.2rem;
+            font-family: 'Cormorant', serif;
+            width: 100%;
+            outline: none;
+            color: #1f2e36;
+        }
+
+        .field-group input::placeholder {
+            color: #b7a186;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        .date-time-classic {
+            display: flex;
+            align-items: center;
+            background: #fcf3e7;
+            border: 1px solid #b28d6f;
+            border-radius: 40px;
+            padding: 0.2rem 0.2rem 0.2rem 1.2rem;
+            gap: 0.4rem;
+        }
+
+        .date-time-classic span {
+            font-size: 1.2rem;
+            color: #6c4f38;
+        }
+
+        #taskDateTime {
+            border: none;
+            background: white;
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            font-family: 'Cormorant', 'Times', serif;
+            font-size: 1rem;
+            color: #2c3e4c;
+            border: 1px solid #d5b99c;
+            outline: none;
+        }
+
+        .classic-btn {
+            background: #9f7c62;
+            border: none;
+            color: #fef6e7;
+            font-size: 1.3rem;
+            padding: 0.8rem 2.2rem;
+            border-radius: 40px;
+            font-family: 'Cormorant', serif;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            border-bottom: 3px solid #5b3f2e;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 4px 10px -6px #3f2d1f;
+            white-space: nowrap;
+        }
+
+        .classic-btn:hover {
+            background: #8d6b50;
+            border-bottom-width: 2px;
+            transform: translateY(1px);
+            box-shadow: 0 2px 8px -4px #3f2d1f;
+        }
+
+        .list-folio {
+            background: rgba(250, 240, 227, 0.7);
+            border: 1px solid #decbb6;
+            padding: 1.8rem 1.5rem 1.2rem;
+            margin-bottom: 2rem;
+            box-shadow: inset 0 0 0 1px #f9efe2, 0 8px 18px -16px #856d54;
+        }
+
+        .folio-header {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            border-bottom: 1px solid #cfb69b;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .folio-header h2 {
+            font-size: 2rem;
+            font-weight: 450;
+            color: #402f21;
+            font-variant: small-caps;
+        }
+
+        .folio-count {
+            background: #cfb69b;
+            color: #2b1f14;
+            border-radius: 30px;
+            padding: 0.2rem 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: 1px solid #a88668;
+        }
+
+        .tasks-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: #fcf4e9;
+            border: 1px solid #e1cab2;
+            border-radius: 60px;
+            padding: 0.5rem 1.2rem 0.5rem 0.7rem;
+            transition: all 0.1s;
+            box-shadow: 0 2px 8px -5px #ad8b70;
+        }
+
+        .task-item:hover {
+            background: #fff9f0;
+            border-color: #b59378;
+            box-shadow: 0 6px 12px -10px #624b36;
+        }
+
+        .task-check {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.9rem;
+            height: 1.9rem;
+            background: #f3eadc;
+            border-radius: 50%;
+            border: 2px solid #8b6e54;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.1s;
+            box-shadow: inset 0 2px 3px #ddcdb8;
+        }
+
+        .task-check:checked {
+            background: #7b654b;
+            border-color: #4d3b2b;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f2e4d3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+            background-size: 14px;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .task-content {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.8rem 1.4rem;
+        }
+
+        .task-text {
+            font-size: 1.4rem;
+            color: #2a3b44;
+            font-weight: 450;
+            word-break: break-word;
+            font-family: 'Cormorant', serif;
+        }
+
+        .completed-task .task-text {
+            text-decoration: line-through;
+            color: #8b796a;
+            font-style: italic;
+        }
+
+        .task-datetime {
+            font-size: 1rem;
+            background: #e3d3c0;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            color: #3e2d1e;
+            border: 1px solid #b59576;
+            font-family: 'Cormorant', monospace;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 0.2rem;
+        }
+
+        .classic-icon-btn {
+            background: #e7d8c6;
+            border: none;
+            font-size: 1.3rem;
+            width: 2.4rem;
+            height: 2.4rem;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #5c4332;
+            border: 1px solid #c1a587;
+            box-shadow: 0 2px 5px -3px #5b4536;
+            transition: 0.1s;
+        }
+
+        .classic-icon-btn:hover {
+            background: #dac6b0;
+            border-color: #9c7c63;
+            color: #2a1d13;
+            transform: scale(0.96);
+        }
+
+        .delete-btn:hover {
+            background: #eac7b7;
+            color: #b63f2c;
+            border-color: #b15e47;
+        }
+
+        .edit-mode {
+            background: #fbefdb;
+            border-left: 7px solid #bb8f6b;
+        }
+
+        .edit-input {
+            border: 1px solid #b59576;
+            background: #fff9ef;
+            border-radius: 40px;
+            padding: 0.5rem 1.2rem;
+            font-size: 1.3rem;
+            font-family: 'Cormorant', serif;
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .edit-input:focus {
+            outline: 2px solid #dbb594;
+        }
+
+        .colophon {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            text-align: center;
+            color: #735f4b;
+            border-top: 1px dashed #c5ab90;
+            padding-top: 1.3rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+<div class="classic-journal">
+    <div class="title-block">
+        <h1>📜 to·do ledger</h1>
+        <span class="skillcraft-lockup">SkillCraft</span>
+    </div>
+    <div class="motto">maintain · organize · complete · edit · set date & time</div>
+
+    <!-- add task panel – classic style -->
+    <div class="add-task-well">
+        <div class="add-row">
+            <div class="field-group">
+                <label>✎</label>
+                <input type="text" id="taskDesc" placeholder="write a task..." autocomplete="off">
+            </div>
+            <div class="date-time-classic">
+                <span>🕰️</span>
+                <input type="datetime-local" id="taskDateTime" value="">
+            </div>
+            <button class="classic-btn" id="addTaskBtn">+ add entry</button>
+        </div>
+    </div>
+
+    <!-- active tasks (ongoing) -->
+    <div class="list-folio">
+        <div class="folio-header">
+            <h2>🏛️ active</h2>
+            <span class="folio-count" id="activeCount">0</span>
+        </div>
+        <div id="activeList" class="tasks-container"></div>
+    </div>
+
+    <!-- completed tasks -->
+    <div class="list-folio">
+        <div class="folio-header">
+            <h2>✔️ completed</h2>
+            <span class="folio-count" id="completedCount">0</span>
+        </div>
+        <div id="completedList" class="tasks-container"></div>
+    </div>
+
+    <div class="colophon">
+        ⚡ check to complete · edit with pencil · delete · due dates preserved
+    </div>
+</div>
+
+<script>
+    (function() {
+        let tasks = [];
+
+        const stored = localStorage.getItem('skillcraft_classic_tasks');
+        if (stored) {
+            try {
+                tasks = JSON.parse(stored);
+            } catch (e) { tasks = []; }
+        }
+
+        function saveTasks() {
+            localStorage.setItem('skillcraft_classic_tasks', JSON.stringify(tasks));
+        }
+
+        function classicDateFormat(isoString) {
+            if (!isoString) return '';
+            try {
+                const d = new Date(isoString);
+                if (isNaN(d.getTime())) return isoString;
+                const options = { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+                return d.toLocaleString(undefined, options);
+            } catch (e) {
+                return isoString;
+            }
+        }
+
+        function renderAll() {
+            const activeContainer = document.getElementById('activeList');
+            const completedContainer = document.getElementById('completedList');
+            const activeCountSpan = document.getElementById('activeCount');
+            const completedCountSpan = document.getElementById('completedCount');
+
+            const activeTasks = tasks.filter(t => !t.completed);
+            const completedTasks = tasks.filter(t => t.completed);
+
+            activeCountSpan.innerText = activeTasks.length;
+            completedCountSpan.innerText = completedTasks.length;
+
+            activeContainer.innerHTML = '';
+            completedContainer.innerHTML = '';
+
+            activeTasks.forEach(task => {
+                activeContainer.appendChild(createTaskElement(task));
+            });
+
+            completedTasks.forEach(task => {
+                const el = createTaskElement(task);
+                el.classList.add('completed-task');
+                completedContainer.appendChild(el);
+            });
+        }
+
+        function createTaskElement(task) {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = `task-item ${task.editing ? 'edit-mode' : ''}`;
+            itemDiv.dataset.taskId = task.id;
+
+            // checkbox
+            const checkBox = document.createElement('input');
+            checkBox.type = 'checkbox';
+            checkBox.className = 'task-check';
+            checkBox.checked = task.completed || false;
+            checkBox.addEventListener('change', () => {
+                toggleCompleted(task.id);
+            });
+
+            // content area
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'task-content';
+
+            if (task.editing) {
+                const editInput = document.createElement('input');
+                editInput.type = 'text';
+                editInput.className = 'edit-input';
+                editInput.value = task.text;
+                editInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') saveEdit(task.id, editInput.value);
+                    if (e.key === 'Escape') cancelEdit(task.id);
+                });
+                editInput.addEventListener('blur', () => saveEdit(task.id, editInput.value));
+                contentDiv.appendChild(editInput);
+            } else {
+                const textSpan = document.createElement('span');
+                textSpan.className = 'task-text';
+                textSpan.innerText = task.text;
+                contentDiv.appendChild(textSpan);
+            }
+
+            // datetime badge
+            if (task.dateTime) {
+                const dateSpan = document.createElement('span');
+                dateSpan.className = 'task-datetime';
+                dateSpan.innerText = classicDateFormat(task.dateTime);
+                contentDiv.appendChild(dateSpan);
+            }
+
+            // action buttons
+            const actionsDiv = document.createElement('div');
+            actionsDiv.className = 'task-actions';
+
+            const editBtn = document.createElement('button');
+            editBtn.className = 'classic-icon-btn edit-btn';
+            editBtn.innerHTML = '✑';  // quill
+            editBtn.title = 'Edit task';
+            editBtn.addEventListener('click', () => setEditMode(task.id));
+
+            const delBtn = document.createElement('button');
+            delBtn.className = 'classic-icon-btn delete-btn';
+            delBtn.innerHTML = '⌫';
+            delBtn.title = 'Delete task';
+            delBtn.addEventListener('click', () => deleteTask(task.id));
+
+            actionsDiv.appendChild(editBtn);
+            actionsDiv.appendChild(delBtn);
+
+            itemDiv.appendChild(checkBox);
+            itemDiv.appendChild(contentDiv);
+            itemDiv.appendChild(actionsDiv);
+
+            return itemDiv;
+        }
+
+        // core functions
+        function toggleCompleted(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.completed = !task.completed;
+                if (task.completed && task.editing) task.editing = false;
+                saveTasks();
+                renderAll();
+            }
+        }
+
+        function deleteTask(taskId) {
+            tasks = tasks.filter(t => t.id !== taskId);
+            saveTasks();
+            renderAll();
+        }
+
+        function setEditMode(taskId) {
+            tasks.forEach(t => t.editing = false);
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.editing = true;
+            }
+            saveTasks();
+            renderAll();
+            setTimeout(() => {
+                const activeEdit = document.querySelector('.edit-input');
+                if (activeEdit) activeEdit.focus();
+            }, 40);
+        }
+
+        function saveEdit(taskId, newText) {
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                if (newText.trim() !== '') task.text = newText.trim();
+                task.editing = false;
+                saveTasks();
+                renderAll();
+            }
+        }
+
+        function cancelEdit(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.editing = false;
+                renderAll();
+            }
+        }
+
+        // add new task
+        function addNewTask() {
+            const descInput = document.getElementById('taskDesc');
+            const dateTimeInput = document.getElementById('taskDateTime');
+            const text = descInput.value.trim();
+            if (!text) {
+                alert('Please describe the task.');
+                return;
+            }
+
+            const dateTime = dateTimeInput.value || null;
+
+            const newTask = {
+                id: Date.now() + '-' + Math.random().toString(36).substr(2, 8),
+                text: text,
+                completed: false,
+                dateTime: dateTime,
+                editing: false
+            };
+
+            tasks.push(newTask);
+            saveTasks();
+
+            descInput.value = '';
+            dateTimeInput.value = '';
+            renderAll();
+        }
+
+        window.addEventListener('load', () => {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const defaultDateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
+            const picker = document.getElementById('taskDateTime');
+            if (picker) picker.value = defaultDateTime;
+
+            document.getElementById('addTaskBtn').addEventListener('click', addNewTask);
+            document.getElementById('taskDesc').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') addNewTask();
+            });
+
+            renderAll();
+        });
+
+    })();
+</script>
+</body>
+</html>
